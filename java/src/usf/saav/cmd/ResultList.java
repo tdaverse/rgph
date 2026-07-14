@@ -5,10 +5,10 @@ public class ResultList {
 
     List<String> pTypes;
     List<String> vTypes;
-    List<Float> pValues;
-    List<Float> vValues;
-    List<Float> pRealValues;
-    List<Float> vRealValues;
+    List<Double> pValues;
+    List<Double> vValues;
+    List<Double> pRealValues;
+    List<Double> vRealValues;
     List<Integer> pGlobalIDs;
     List<Integer> vGlobalIDs;
 
@@ -37,35 +37,35 @@ public class ResultList {
         this.vTypes = vTypes;
     }
 
-    public List<Float> getpValues() {
+    public List<Double> getpValues() {
         return pValues;
     }
 
-    public void setpValues(List<Float> pValues) {
+    public void setpValues(List<Double> pValues) {
         this.pValues = pValues;
     }
 
-    public List<Float> getvValues() {
+    public List<Double> getvValues() {
         return vValues;
     }
 
-    public void setvValues(List<Float> vValues) {
+    public void setvValues(List<Double> vValues) {
         this.vValues = vValues;
     }
 
-    public List<Float> getpRealValues() {
+    public List<Double> getpRealValues() {
         return pRealValues;
     }
 
-    public void setpRealValues(List<Float> pRealValues) {
+    public void setpRealValues(List<Double> pRealValues) {
         this.pRealValues = pRealValues;
     }
 
-    public List<Float> getvRealValues() {
+    public List<Double> getvRealValues() {
         return vRealValues;
     }
 
-    public void setvRealValues(List<Float> vRealValues) {
+    public void setvRealValues(List<Double> vRealValues) {
         this.vRealValues = vRealValues;
     }
 

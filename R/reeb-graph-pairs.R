@@ -187,8 +187,7 @@ reeb_graph_pairs.reeb_graph <- function(
 
   # converting R vectors into the required format for Java
   vertex_indices_java <- .jarray(seq(0L, length(x[["values"]]) - 1L))
-  # REVIEW: Are floats in Java as precise as doubles in R?
-  vertex_heights_java <- .jfloat(x[["values"]])
+  vertex_heights_java <- .jarray(x[["values"]])
   # first column is the origin vertex
   edges_from_java <- .jarray(as.integer(x[["edgelist"]][, 1L] - 1L))
   # second column is the destination vertex
@@ -220,10 +219,10 @@ reeb_graph_pairs.reeb_graph <- function(
   # retrieve the separate lists
   pType <- .jcall(java_file_path, "[S", "getPTypes")
   vType <- .jcall(java_file_path, "[S", "getVTypes")
-  pRealValues <- .jcall(java_file_path, "[F", "getPRealValues")
-  vRealValues <- .jcall(java_file_path, "[F", "getVRealValues")
-  pValues <- as.integer(round(.jcall(java_file_path, "[F", "getPValues"))) + 1L
-  vValues <- as.integer(round(.jcall(java_file_path, "[F", "getVValues"))) + 1L
+  pRealValues <- .jcall(java_file_path, "[D", "getPRealValues")
+  vRealValues <- .jcall(java_file_path, "[D", "getVRealValues")
+  pValues <- as.integer(round(.jcall(java_file_path, "[D", "getPValues"))) + 1L
+  vValues <- as.integer(round(.jcall(java_file_path, "[D", "getVValues"))) + 1L
   pGlobalIDs <- .jcall(java_file_path, "[I", "getPGlobalIDs") + 1L
   vGlobalIDs <- .jcall(java_file_path, "[I", "getVGlobalIDs") + 1L
   elapsedTime <- .jcall(java_file_path, "D", "getElapsedTime")

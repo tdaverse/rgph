@@ -27,7 +27,7 @@ public abstract class TopoGraph<T extends TopoGraph.Vertex> extends Vector<T> {
 	public TopoGraph( ){ }
 
 	public interface Vertex {
-		float     value();
+		double    value();
 		int       getID();
 		Vertex [] neighbors();
 	}

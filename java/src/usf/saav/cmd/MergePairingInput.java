@@ -2,11 +2,11 @@ package usf.saav.cmd;
 
 public class MergePairingInput {
     private int[] vertexIds;
-    private float[] vertexWeights;
+    private double[] vertexWeights;
     private int[] edgeOriginIds;
     private int[] edgeDestinationIds;
 
-    public MergePairingInput(int[] vertexIds, float[] vertexWeights, int[] edgeOriginIds, int[] edgeDestinationIds) {
+    public MergePairingInput(int[] vertexIds, double[] vertexWeights, int[] edgeOriginIds, int[] edgeDestinationIds) {
         this.vertexIds = vertexIds;
         this.vertexWeights = vertexWeights;
         this.edgeOriginIds = edgeOriginIds;
@@ -21,11 +21,11 @@ public class MergePairingInput {
         this.vertexIds = vertexIds;
     }
 
-    public float[] getVertexWeights() {
+    public double[] getVertexWeights() {
         return vertexWeights;
     }
 
-    public void setVertexWeights(float[] vertexWeights) {
+    public void setVertexWeights(double[] vertexWeights) {
         this.vertexWeights = vertexWeights;
     }
 

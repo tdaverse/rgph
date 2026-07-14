@@ -1,5 +1,6 @@
 
 
+
 /*
  *	Copyright (C) 2017 Visualization & Graphics Lab (VGL), USF
  *
@@ -41,10 +42,10 @@ public class MergePairingCLI {
     static ArrayList<ReebGraph> rg = null;
     static List<String> pTypes = new ArrayList<>();
     static List<String> vTypes = new ArrayList<>();
-    static List<Float> pValues = new ArrayList<>();
-    static  List<Float> vValues = new ArrayList<>();
-    static  List<Float> pRealValues = new ArrayList<>();
-    static List<Float> vRealValues = new ArrayList<>();
+    static List<Double> pValues = new ArrayList<>();
+    static  List<Double> vValues = new ArrayList<>();
+    static  List<Double> pRealValues = new ArrayList<>();
+    static List<Double> vRealValues = new ArrayList<>();
     static List<Integer> pGlobalIDs = new ArrayList<>();
     static List<Integer> vGlobalIDs = new ArrayList<>();
     static String[] finalGraph = null;
@@ -94,7 +95,7 @@ public class MergePairingCLI {
     // etc.) propagates as an rJava / R error rather than being silently
     // swallowed.  The R side does not need to check for stale results.
     public static void mainR(int[] vertexIds,
-                                    float[] vertexWeights,
+                                    double[] vertexWeights,
                                     int[] edgeOriginIds,
                                     int[] edgeDestinationIds) throws Exception {
         // Clear static result fields before attempting computation.
@@ -133,8 +134,8 @@ public class MergePairingCLI {
         vGlobalIDs = resultList.vGlobalIDs;
     }
 
-    private static float[] convertFloatListToArray(List<Float> list) {
-        float[] arr = new float[list.size()];
+    private static double[] convertDoubleListToArray(List<Double> list) {
+        double[] arr = new double[list.size()];
         for(int i = 0; i < list.size(); i++) {
             arr[i] = list.get(i);
         }
@@ -164,22 +165,20 @@ public class MergePairingCLI {
         return convertStringListToArray(vTypes);
     }
 
-    public static float[] getPRealValues() {
-        return convertFloatListToArray(pRealValues);
+    public static double[] getPRealValues() {
+        return convertDoubleListToArray(pRealValues);
     }
 
-    public static float[] getVRealValues() {
-        return convertFloatListToArray(vRealValues);
+    public static double[] getVRealValues() {
+        return convertDoubleListToArray(vRealValues);
     }
-    public static float[] getPValues() {
-        return convertFloatListToArray(pValues);
+    public static double[] getPValues() {
+        return convertDoubleListToArray(pValues);
     }
-    public static float[] getVValues() {
-        return convertFloatListToArray(vValues);
+    public static double[] getVValues() {
+        return convertDoubleListToArray(vValues);
     }
     public static int[] getPGlobalIDs() {return convertIntegerListToArray(pGlobalIDs);}
     public static int[] getVGlobalIDs() {return convertIntegerListToArray(vGlobalIDs);}
     public static double getElapsedTime() {return elapsedTime;}
 }
-
-

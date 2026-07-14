@@ -35,10 +35,10 @@ public interface TopoTreeNode {
 
 	int getID();
 
-	float getBirth();
-	float getDeath();
-	float getPersistence();
-	float getValue();
+	double getBirth();
+	double getDeath();
+	double getPersistence();
+	double getValue();
 	
 	
 	public static class ComparePersistenceAscending implements Comparator<TopoTreeNode> {

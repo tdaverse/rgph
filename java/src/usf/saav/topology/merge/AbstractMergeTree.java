@@ -38,15 +38,15 @@ public abstract class AbstractMergeTree implements TopoTree<AbstractMergeTreeNod
 		return grid.size();
 	}
 
-	public float getBirth(int i) {
+	public double getBirth(int i) {
 		return grid.get(i).getBirth();
 	}
 
-	public float getDeath(int i) {
+	public double getDeath(int i) {
 		return grid.get(i).getDeath();
 	}
 
-	public float getPersistence(int i) {
+	public double getPersistence(int i) {
 		return grid.get(i).getPersistence();
 	}
 
@@ -86,13 +86,13 @@ public abstract class AbstractMergeTree implements TopoTree<AbstractMergeTreeNod
 	
 	
 	@Override
-	public void setPersistentSimplification(float threshold) {
+	public void setPersistentSimplification(double threshold) {
 		// TODO Auto-generated method stub
 		// FIX LATER
 	}
 
 	@Override
-	public float getPersistentSimplification() {
+	public double getPersistentSimplification() {
 		// TODO Auto-generated method stub
 		// FIX LATER
 		return 0;
@@ -106,7 +106,7 @@ public abstract class AbstractMergeTree implements TopoTree<AbstractMergeTreeNod
 	}
 
 	@Override
-	public float getMaxPersistence() {
+	public double getMaxPersistence() {
 		// TODO Auto-generated method stub
 		// FIX LATER
 		return 0;
@@ -131,15 +131,15 @@ public abstract class AbstractMergeTree implements TopoTree<AbstractMergeTreeNod
 	public class JNode extends AbstractMergeTreeNode {
 
 		private int   position;
-		private float value;
+		private double value;
 
-		public JNode( float value, int position, Object creator ) {
+		public JNode( double value, int position, Object creator ) {
 			super(creator);
 			this.position = position;
 			this.value 	  = value;
 		}
 
-		@Override public float getValue( ){ return value; }
+		@Override public double getValue( ){ return value; }
 		@Override public int   getID( ){ return position; }
 
 

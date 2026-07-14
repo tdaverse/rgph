@@ -705,7 +705,7 @@ public abstract class PAugmentedMergeTree  extends AbstractAugmentedMergeTree {
 			
 		}
 		
-		@Override public float   getValue(){ return sf.getValue(idx); }
+		@Override public double getValue(){ return sf.getValue(idx); }
 		//@Override public int     getPosition(){ return idx; }
 		
 		@Override public void addChild( AbstractMergeTreeNode c ){

@@ -44,7 +44,7 @@ public class ReebGraphLoader extends ReebGraph {
 
         for(int i = 0; i < mergePairingInput.getVertexIds().length; i++) {
             int v =  mergePairingInput.getVertexIds()[i];
-            float fn = mergePairingInput.getVertexWeights()[i];
+            double fn = mergePairingInput.getVertexWeights()[i];
 
             ReebGraphVertex newR = new ReebGraphVertex(fn, fn, v);
             tmpRG.add(newR);
@@ -76,7 +76,7 @@ public class ReebGraphLoader extends ReebGraph {
         else {
             ArrayList<ReebGraph> ret = new ArrayList<ReebGraph>();
             if( condition )
-                ret.add( condition( rvmap.values(), 0.05f ) );
+                ret.add( condition( rvmap.values(), 0.05 ) );
             else
                 ret.add( tmpRG );
             return ret;
@@ -101,7 +101,7 @@ public class ReebGraphLoader extends ReebGraph {
 				}
 
 				int    v  = Integer.parseInt(r[1].trim());
-				float  fn = Float.parseFloat(r[2].trim());
+				double fn = Double.parseDouble(r[2].trim());
 
 				ReebGraphVertex newR = new ReebGraphVertex( fn, fn, v );
 				tmpRG.add( newR );
@@ -144,7 +144,7 @@ public class ReebGraphLoader extends ReebGraph {
 		else {
 			ArrayList<ReebGraph> ret = new ArrayList<ReebGraph>();
 			if( condition )
-				ret.add( condition( rvmap.values(), 0.05f ) );
+				ret.add( condition( rvmap.values(), 0.05 ) );
 			else
 				ret.add( tmpRG );
 			return ret;
@@ -162,7 +162,7 @@ public class ReebGraphLoader extends ReebGraph {
 				ArrayList<ReebGraphVertex> newGraph = new ArrayList<ReebGraphVertex>();
 				dfs( newGraph, v, visited );
 				if( condition )
-					ret.add( condition( newGraph, 0.05f ) );
+					ret.add( condition( newGraph, 0.05 ) );
 				else
 					ret.add( new ReebGraph(newGraph) );
 			}
@@ -190,7 +190,7 @@ public class ReebGraphLoader extends ReebGraph {
 		
 	}
 
-	private static ReebGraph condition( Collection<ReebGraphVertex> verts, float epsilon_percent  ) {
+	private static ReebGraph condition( Collection<ReebGraphVertex> verts, double epsilon_percent  ) {
 
 		Queue<ReebGraphVertex> proc = new LinkedList<ReebGraphVertex>( verts );
 		ReebGraph ret = new ReebGraph();
@@ -200,8 +200,8 @@ public class ReebGraphLoader extends ReebGraph {
 
 			int cntAbove=0;
 			int cntBelow=0;
-			float aboveDif = Float.MAX_VALUE;
-			float belowDif = Float.MAX_VALUE;
+			double aboveDif = Double.MAX_VALUE;
+			double belowDif = Double.MAX_VALUE;
 			for( ReebGraphVertex n : rv.neighbors ) {
 				if(rv.value()<n.value()) {
 					cntAbove++;
@@ -273,7 +273,7 @@ public class ReebGraphLoader extends ReebGraph {
 		ReebGraphVertex.setNeighbors(v0,v1);
 	}
 	
-	private static void conditionDoubleFork( ReebGraphVertex rv, Queue<ReebGraphVertex> proc, float diff ) {
+	private static void conditionDoubleFork( ReebGraphVertex rv, Queue<ReebGraphVertex> proc, double diff ) {
 		ReebGraphVertex newR0 = new ReebGraphVertex( rv.value(), rv.getRealValue(), rv.getGlobalID() );
 		ReebGraphVertex newR1 = new ReebGraphVertex( rv.value()+diff, rv.getRealValue(), rv.getGlobalID() );
 		ReebGraphVertex.setNeighbors(newR0,newR1);
@@ -290,7 +290,7 @@ public class ReebGraphLoader extends ReebGraph {
 		proc.add(newR1);
 	}
 	
-	private static void conditionMonkeyUpFork( ReebGraphVertex rv, Queue<ReebGraphVertex> proc, float diff ) {
+	private static void conditionMonkeyUpFork( ReebGraphVertex rv, Queue<ReebGraphVertex> proc, double diff ) {
 		ReebGraphVertex newR1 = new ReebGraphVertex( rv.value()+diff, rv.getRealValue(), rv.getGlobalID() );
 		ReebGraphVertex newR0 = new ReebGraphVertex( rv.value(), rv.getRealValue(), rv.getGlobalID() );
 		int rcnt = 0;
@@ -311,7 +311,7 @@ public class ReebGraphLoader extends ReebGraph {
 		proc.add(newR1);		
 	}
 	
-	private static void conditionMonkeyDownFork( ReebGraphVertex rv, Queue<ReebGraphVertex> proc, float diff ) {
+	private static void conditionMonkeyDownFork( ReebGraphVertex rv, Queue<ReebGraphVertex> proc, double diff ) {
 		ReebGraphVertex newR1 = new ReebGraphVertex( rv.value()-diff, rv.getRealValue(), rv.getGlobalID() );
 		ReebGraphVertex newR0 = new ReebGraphVertex( rv.value(), rv.getRealValue(), rv.getGlobalID() );
 		int rcnt = 0;
@@ -332,7 +332,7 @@ public class ReebGraphLoader extends ReebGraph {
 		proc.add(newR1);
 	}
 	
-	private static void conditionSaddleMax( ReebGraphVertex rv, Queue<ReebGraphVertex> proc, float diff ) {
+	private static void conditionSaddleMax( ReebGraphVertex rv, Queue<ReebGraphVertex> proc, double diff ) {
 		ReebGraphVertex newR = new ReebGraphVertex( rv.value()+diff, rv.getRealValue(), rv.getGlobalID() );
 		ReebGraphVertex.setNeighbors(rv,newR);
 		proc.add(newR);
@@ -340,7 +340,7 @@ public class ReebGraphLoader extends ReebGraph {
 		
 	}
 
-	private static void conditionSaddleMin( ReebGraphVertex rv, Queue<ReebGraphVertex> proc, float diff ) {
+	private static void conditionSaddleMin( ReebGraphVertex rv, Queue<ReebGraphVertex> proc, double diff ) {
 		ReebGraphVertex newR = new ReebGraphVertex( rv.value()-diff, rv.getRealValue(), rv.getGlobalID() );
 		ReebGraphVertex.setNeighbors(rv,newR);
 		proc.add(newR);
@@ -348,5 +348,3 @@ public class ReebGraphLoader extends ReebGraph {
 	}
 
 }
-
-

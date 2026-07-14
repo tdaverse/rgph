@@ -7,17 +7,16 @@ import usf.saav.topology.TopoGraph.Vertex;
 import usf.saav.topology.TopoTreeNode;
 
 public class ReebGraphVertex implements TopoGraph.Vertex, TopoTreeNode {
-	private float val;
+	private double val;
 	private int idx;
 	private int gid;
-	private float realVal;
+	private double realVal;
 	
 	private ReebGraphVertex topoPartner;
 	public ArrayList<ReebGraphVertex> neighbors = new ArrayList<ReebGraphVertex>();
 
-	public ReebGraphVertex( float _val, float _realVal, int _gid ) {
+	public ReebGraphVertex( double _val, double _realVal, int _gid ) {
 		val = _val;
-		//id = _id;
 		gid = _gid;
 		realVal = _realVal;
 	}
@@ -31,12 +30,12 @@ public class ReebGraphVertex implements TopoGraph.Vertex, TopoTreeNode {
 		return neighbors.toArray( new Vertex[neighbors.size()] );
 	}
 	
-	@Override public float value() { return val; }
+	@Override public double value() { return val; }
 	@Override public int getID() { return idx; }
 	public void setID(int i) { idx = i; }
 	public int getGlobalID() { return gid; }
-	public float getRealValue() { return realVal; }
-	public void setValue(float v) { val = v; }
+	public double getRealValue() { return realVal; }
+	public void setValue(double v) { val = v; }
 
 	@Override 
 	public NodeType getType() {
@@ -72,7 +71,7 @@ public class ReebGraphVertex implements TopoGraph.Vertex, TopoTreeNode {
 				|| (getType() == NodeType.UPFORK && topoPartner.getType() == NodeType.DOWNFORK );
 	}
 
-	@Override public float getBirth() {
+	@Override public double getBirth() {
 		if( topoPartner == null ) 
 			return value();
 		if( isEssential() ) 
@@ -81,18 +80,18 @@ public class ReebGraphVertex implements TopoGraph.Vertex, TopoTreeNode {
 	}
 
 	@Override 
-	 public float getDeath() { 
+	 public double getDeath() { 
 		if( topoPartner == null ) 
-			return Float.POSITIVE_INFINITY;
+			return Double.POSITIVE_INFINITY;
 		if( isEssential() ) 
 			return Math.min( value(), topoPartner.value() );
 		return Math.max( value(), topoPartner.value() ); 
 	}
 
-	@Override public float getPersistence() { return getDeath()-getBirth(); }
+	@Override public double getPersistence() { return getDeath()-getBirth(); }
 
 	@Override
-	public float getValue() {
+	public double getValue() {
 		return val;
 	}
 
