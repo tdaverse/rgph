@@ -35,10 +35,8 @@ and the bindings have been updated to pass `double[]` arrays instead of
 `float[]`.
 
 This change ensures that passes across bindings and Java computations preserve
-the double precision native to R.
-
-New tests verify that values near and above the float precision threshold are
-preserved.
+the double precision native to R. New tests verify that values degraded at float
+precision are preserved at double precision.
 
 # rgph 0.1.0
 
