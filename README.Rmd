@@ -24,11 +24,11 @@ knitr::opts_chunk$set(
 Reeb graphs arise as low-dimensional quotients of topological spaces by level set--based equivalence.
 The Reeb graph's topological structure is informative of that of the original space but quicker and easier to compute.
 
-**rgph** provides an S3 class and constructors for Reeb graphs, bindings to the [`ReebGraphPairing`](https://github.com/USFDataVisualization/ReebGraphPairing) Java library for pairing their critical points, post-processing to extended persistent homology, and methods to accommodate `igraph` and `network` objects and to streamline the process.
+rgph provides an S3 class and constructors for Reeb graphs, bindings to the [`ReebGraphPairing`](https://github.com/USFDataVisualization/ReebGraphPairing) Java library for pairing their critical points, post-processing to extended persistent homology, and methods to accommodate `igraph` and `network` objects and to streamline the process.
 
 ## Installation
 
-**rgph** is now on [CRAN](https://cran.r-project.org/package=rgph)! You can install the latest release with:
+rgph is now on [CRAN](https://cran.r-project.org/package=rgph)! You can install the latest release with:
 
 ```r
 install.packages("rgph")
@@ -58,7 +58,7 @@ The Reeb graph printout comprises the edgelist.
 In this example, the function value at each vertex is (up to numbering convention) the index of that vertex.
 The R indexing starts at 1, while the function values, printed in parentheses, reflect the original indexing from 0.
 
-While no `plot()` method is provided yet, a layered layout from [**igraph**](https://r.igraph.org/) may be helpful.
+While no `plot()` method is provided yet, a layered layout from [igraph](https://r.igraph.org/) may be helpful.
 Here we negate the values of the Reeb function so that vertices with higher (original) values are positioned higher in the plot:
 
 ```{r plot-example, fig.width=8, fig.height=8, out.width="60%"}
@@ -83,7 +83,7 @@ Both methods are provided, which the user may control using the `method` argumen
 Each end of a pairing is either a local extremum (minimum or maximum) or a fork (upward or downward).
 These types are indicated in the printout by bullets and inequality signs, respectively; refer to the plot above to see how the pairings exhaust the vertex--edge incidences.
 
-The pairing output can be converted to extended persistence diagrams using the `persistence` class from [**phutil**](https://tdaverse.github.io/phutil/) and plotted using the `diagram` method from [**TDA**](https://github.com/compTAG/r-tda):
+The pairing output can be converted to extended persistence diagrams using the `persistence` class from [phutil](https://tdaverse.github.io/phutil/) and plotted using the `diagram` method from [TDA](https://github.com/compTAG/r-tda):
 
 ```{r persist-example, fig.width=5, fig.height=5, out.width="60%"}
 ( ex_ph <- reeb_graph_persistence(ex_pairs, scale = "index") )
