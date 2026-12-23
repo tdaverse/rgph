@@ -162,7 +162,7 @@ public class TestResults {
             public int compare(ReebGraphVertex o1, ReebGraphVertex o2) {
                 if (o1.getBirth() < o2.getBirth()) return -1;
                 if (o1.getBirth() > o2.getBirth()) return 1;
-                return Float.compare(o1.getDeath(), o2.getDeath());
+                return Double.compare(o1.getDeath(), o2.getDeath());
             }
         });
 
@@ -171,10 +171,10 @@ public class TestResults {
             if (p == null) {
                 resultList.pTypes.add("NULL");
                 resultList.vTypes.add(v.getType().name());
-                resultList.pValues.add(-1.0f);
-                resultList.vValues.add(-1.0f);
-                resultList.pRealValues.add(-1.0f);
-                resultList.vRealValues.add(-1.0f);
+                resultList.pValues.add(-1.0);
+                resultList.vValues.add(-1.0);
+                resultList.pRealValues.add(-1.0);
+                resultList.vRealValues.add(-1.0);
                 resultList.vGlobalIDs.add(v.getGlobalID());
             } else {
                 if (v.value() > p.value()) continue;
@@ -294,7 +294,7 @@ public class TestResults {
     // UF version
 
     public static PairingResult runAlgo(int[] vertexIds,
-                                        float[] vertexWeights,
+                                        double[] vertexWeights,
                                         int[] edgeOriginIds,
                                         int[] edgeDestinationIds,
                                         Pairing pairing,

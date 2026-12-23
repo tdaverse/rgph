@@ -82,16 +82,18 @@ format.reeb_graph <- function(x, ..., n = NULL, minlength = 12L) {
   ecount <- nrow(x[["edgelist"]])
   vnames <- ! is.null(names(x[["values"]]))
 
-  if (is.null(n)) n <- min(ecount, 12L)
+  n <- min(ecount, if (is.null(n)) 12L else n)
   if (vnames) minlength <- min(
     minlength,
     min(nchar(names(x[["values"]])), na.rm = TRUE)
   )
 
-  edge_ind <- format(as.vector(x[["edgelist"]][seq(n), ]))
-  edge_val <- format(x[["values"]][as.vector(x[["edgelist"]][seq(n), ])])
+  edge_ind <- format(as.vector(x[["edgelist"]][seq(n), , drop = FALSE]))
+  edge_val <-
+    format(x[["values"]][as.vector(x[["edgelist"]][seq(n), , drop = FALSE])])
   if (vnames) {
-    edge_nam <- names(x[["values"]][as.vector(x[["edgelist"]][seq(n), ])])
+    edge_nam <-
+      names(x[["values"]][as.vector(x[["edgelist"]][seq(n), , drop = FALSE])])
     edge_nam <- abbreviate(
       edge_nam, minlength = minlength,
       strict = TRUE, named = FALSE
@@ -127,11 +129,11 @@ read_reeb_graph <- function(file) {
   lines <- readLines(file)
 
   values <- lines[grepl("^v ", lines)]
-  indices <- as.integer(gsub("^v ([0-9]+) [0-9\\.]+$", "\\1", values))
+  indices <- as.integer(gsub("^v ([0-9]+) [-]?[0-9\\.]+$", "\\1", values))
   if (any(duplicated(indices)))
     stop("File '", basename(file), "' has duplicate vertex indices.")
   order_indices <- order(indices)
-  values <- as.numeric(gsub("^v [0-9]+ ([0-9\\.]+)$", "\\1", values))
+  values <- as.numeric(gsub("^v [0-9]+ ([-]?[0-9\\.]+)$", "\\1", values))
   values <- values[order_indices]
   indices <- indices[order_indices]
 

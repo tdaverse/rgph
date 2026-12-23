@@ -60,16 +60,16 @@ public abstract class AbstractMergeTreeNode implements TopoTreeNode {
 	public void setPartner( AbstractMergeTreeNode jtn ) { partner = jtn; }
 	@Override public AbstractMergeTreeNode getPartner() { return partner; }
 	
-	@Override public float getBirth() { 
+	@Override public double getBirth() { 
 		if( partner == null ) return getValue();
 		return Math.min( getValue(), partner.getValue() );
 	}
-	@Override public float getDeath() { 
-		if( partner == null ) return Float.MAX_VALUE;
+	@Override public double getDeath() { 
+		if( partner == null ) return Double.MAX_VALUE;
 		return Math.max( getValue(), partner.getValue() );
 	}
-	@Override public float getPersistence() { 
-		if( partner == null ) return Float.MAX_VALUE;//Float.NaN;
+	@Override public double getPersistence() { 
+		if( partner == null ) return Double.MAX_VALUE;
 		return Math.abs( getValue()-partner.getValue() );
 	}
 

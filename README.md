@@ -17,8 +17,8 @@ level set–based equivalence. The Reeb graph’s topological structure is
 informative of that of the original space but quicker and easier to
 compute.
 
-**rgph** provides an S3 class and constructors for Reeb graphs, bindings
-to the
+rgph provides an S3 class and constructors for Reeb graphs, bindings to
+the
 [`ReebGraphPairing`](https://github.com/USFDataVisualization/ReebGraphPairing)
 Java library for pairing their critical points, post-processing to
 extended persistent homology, and methods to accommodate `igraph` and
@@ -26,8 +26,8 @@ extended persistent homology, and methods to accommodate `igraph` and
 
 ## Installation
 
-**rgph** is now on [CRAN](https://cran.r-project.org/package=rgph)! You
-can install the latest release with:
+rgph is now on [CRAN](https://cran.r-project.org/package=rgph)! You can
+install the latest release with:
 
 ``` r
 install.packages("rgph")
@@ -79,7 +79,7 @@ of that vertex. The R indexing starts at 1, while the function values,
 printed in parentheses, reflect the original indexing from 0.
 
 While no `plot()` method is provided yet, a layered layout from
-[**igraph**](https://r.igraph.org/) may be helpful. Here we negate the
+[igraph](https://r.igraph.org/) may be helpful. Here we negate the
 values of the Reeb function so that vertices with higher (original)
 values are positioned higher in the plot:
 
@@ -125,8 +125,8 @@ to see how the pairings exhaust the vertex–edge incidences.
 
 The pairing output can be converted to extended persistence diagrams
 using the `persistence` class from
-[**phutil**](https://tdaverse.github.io/phutil/) and plotted using the
-`diagram` method from [**TDA**](https://github.com/compTAG/r-tda):
+[phutil](https://tdaverse.github.io/phutil/) and plotted using the
+`diagram` method from [TDA](https://github.com/compTAG/r-tda):
 
 ``` r
 ( ex_ph <- reeb_graph_persistence(ex_pairs, scale = "index") )

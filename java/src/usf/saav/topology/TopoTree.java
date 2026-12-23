@@ -21,19 +21,19 @@ package usf.saav.topology;
 
 public interface TopoTree<T extends TopoTreeNode> {
 	
-	void  setPersistentSimplification( float threshold );
-	float getPersistentSimplification( );
+	void  setPersistentSimplification( double threshold );
+	double getPersistentSimplification( );
 	
 	boolean isActive(int i);
 	
 	int size();
 	
-	float getBirth(int i);
-	float getDeath(int i);
-	float getPersistence(int i);
+	double getBirth(int i);
+	double getDeath(int i);
+	double getPersistence(int i);
 	
 	T getNode( int i );
 	
-	float getMaxPersistence();
+	double getMaxPersistence();
 	
 }

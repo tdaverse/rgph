@@ -74,16 +74,16 @@ public abstract class AbstractAugmentedMergeTree extends AbstractMergeTree {
 	protected class AugmentedMergeTreeNode extends AbstractMergeTreeNode {
 		
 		private int   location;
-		private float value;
+		private double value;
 		
 		
-		protected AugmentedMergeTreeNode( int loc, float val, AbstractMergeTreeNode creator ){
+		protected AugmentedMergeTreeNode( int loc, double val, AbstractMergeTreeNode creator ){
 			super(creator);
 			this.location = loc;
 			this.value = val;
 		}
 		
-		protected AugmentedMergeTreeNode( int loc, float val, AbstractMergeTreeNode creator, AugmentedMergeTreeNode c0, AugmentedMergeTreeNode c1 ){
+		protected AugmentedMergeTreeNode( int loc, double val, AbstractMergeTreeNode creator, AugmentedMergeTreeNode c0, AugmentedMergeTreeNode c1 ){
 			super(creator);
 			this.location = loc;
 			this.value = val;
@@ -93,7 +93,7 @@ public abstract class AbstractAugmentedMergeTree extends AbstractMergeTree {
 		
 		
 		@Override public int	getID() { return location; }
-		@Override public float	getValue() { 	return value;	 }
+		@Override public double	getValue() { 	return value;	 }
 
 	}
 	

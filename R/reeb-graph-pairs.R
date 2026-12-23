@@ -26,13 +26,16 @@
 #'   homology][reeb_graph_persistence], which is here reformulated following
 #'   Carrière & Oudot (2018).
 #'
-#' @param x A [`reeb_graph`][reeb_graph] object.
+#' @param x A [`reeb_graph`][reeb_graph] object, or for the `matrix` method,
+#'   a 2-column integer matrix of linked vertex pairs (the edgelist).
 #' @inheritParams as_reeb_graph
 #' @param sublevel Logical; whether to use the sublevel set filtration (`TRUE`,
 #'   the default) or else the superlevel set filtration (via reversing
-#'   `x[["values"]]` before paring critical points.
+#'   `x[["values"]]` before pairing critical points).
 #' @param method Character; the pairing method to use. Matched to
 #'   `"single_pass"` (the default) or `"multi_pass"`.
+#' @param values Numeric vector of function values at vertices, required for
+#'   the `matrix` method.
 #' @param n Integer number of critical pairs to print.
 #' @param minlength Minimum name abbreviation length; passed to
 #'   [base::abbreviate()].
@@ -80,6 +83,11 @@
 #' names(x$values) <- letters[seq_along(x$values)]
 #' ( mp <- reeb_graph_pairs(x) )
 #' as.data.frame(mp)
+#'
+#' reeb_graph_pairs(
+#'   matrix(c(1L, 2L, 1L, 3L, 2L, 4L, 3L, 4L), ncol = 2L),
+#'   values = c(0, .4, .6, 1)
+#' )
 #'
 #' @examplesIf rlang::is_installed("network")
 #' library(network)
@@ -143,6 +151,23 @@ reeb_graph_pairs.network <- reeb_graph_pairs_graph
 
 #' @rdname reeb_graph_pairs
 #' @export
+reeb_graph_pairs.matrix <- function(
+    x,
+    sublevel = TRUE,
+    method = c("single_pass", "multi_pass"),
+    values = NULL,
+    ...
+) {
+  if (is.null(values))
+    stop("`values` is required when `x` is a matrix (edgelist).")
+  reeb_graph_pairs.reeb_graph(
+    reeb_graph(values = values, edgelist = x),
+    sublevel = sublevel, method = method
+  )
+}
+
+#' @rdname reeb_graph_pairs
+#' @export
 reeb_graph_pairs.reeb_graph <- function(
     x,
     sublevel = TRUE,
@@ -162,8 +187,7 @@ reeb_graph_pairs.reeb_graph <- function(
 
   # converting R vectors into the required format for Java
   vertex_indices_java <- .jarray(seq(0L, length(x[["values"]]) - 1L))
-  # REVIEW: Are floats in Java as precise as doubles in R?
-  vertex_heights_java <- .jfloat(x[["values"]])
+  vertex_heights_java <- .jarray(x[["values"]])
   # first column is the origin vertex
   edges_from_java <- .jarray(as.integer(x[["edgelist"]][, 1L] - 1L))
   # second column is the destination vertex
@@ -172,14 +196,14 @@ reeb_graph_pairs.reeb_graph <- function(
   # the name of the Java class we need to instantiate for the pairing method
   pairing_java_object <- switch(
     method,
-    multi_pass = paste("usf.saav.cmd.", "MergePairingCLI", sep = ""),
-    single_pass = paste("usf.saav.cmd.", "PPPairingCLI", sep = "")
+    multi_pass = "usf.saav.cmd.MergePairingCLI",
+    single_pass = "usf.saav.cmd.PPPairingCLI"
   )
-  # the Java project file path of the corresponding pairing type
+  # the Java class path of the corresponding pairing type (for static calls)
   java_file_path <- switch(
     method,
-    multi_pass = paste("usf/saav/cmd/", "MergePairingCLI", sep=""),
-    single_pass = paste("usf/saav/cmd/", "PPPairingCLI", sep="")
+    multi_pass = "usf/saav/cmd/MergePairingCLI",
+    single_pass = "usf/saav/cmd/PPPairingCLI"
   )
 
   jhw <- .jnew(pairing_java_object)
@@ -195,10 +219,10 @@ reeb_graph_pairs.reeb_graph <- function(
   # retrieve the separate lists
   pType <- .jcall(java_file_path, "[S", "getPTypes")
   vType <- .jcall(java_file_path, "[S", "getVTypes")
-  pRealValues <- .jcall(java_file_path, "[F", "getPRealValues")
-  vRealValues <- .jcall(java_file_path, "[F", "getVRealValues")
-  pValues <- .jcall(java_file_path, "[F", "getPValues") + 1L
-  vValues <- .jcall(java_file_path, "[F", "getVValues") + 1L
+  pRealValues <- .jcall(java_file_path, "[D", "getPRealValues")
+  vRealValues <- .jcall(java_file_path, "[D", "getVRealValues")
+  pValues <- as.integer(round(.jcall(java_file_path, "[D", "getPValues"))) + 1L
+  vValues <- as.integer(round(.jcall(java_file_path, "[D", "getVValues"))) + 1L
   pGlobalIDs <- .jcall(java_file_path, "[I", "getPGlobalIDs") + 1L
   vGlobalIDs <- .jcall(java_file_path, "[I", "getVGlobalIDs") + 1L
   elapsedTime <- .jcall(java_file_path, "D", "getElapsedTime")
@@ -287,18 +311,20 @@ format.reeb_graph_pairs <- function(x, ..., n = NULL, minlength = 12L) {
   vnames <- ! is.null(attr(x, "vertex_names"))
 
   # formatting decisions
-  if (is.null(n)) n <- min(npairs, 12L)
+  n <- min(npairs, if (is.null(n)) 12L else n)
   if (vnames) minlength <- min(
     minlength,
     min(nchar(attr(x, "vertex_names")), na.rm = TRUE)
   )
 
   # vertical components
-  pair_val <- apply(x[["value"]][seq(n), ], 2L, format)
-  pair_ind <- apply(x[["index"]][seq(n), ], 2L, format)
+  pair_val <- apply(x[["value"]][seq(n), , drop = FALSE], 2L, format)
+  pair_ind <- apply(x[["index"]][seq(n), , drop = FALSE], 2L, format)
   if (vnames) {
-    pair_nam <-
-      matrix(attr(x, "vertex_names")[x[["index"]][seq(n), ]], ncol = 2L)
+    pair_nam <- matrix(
+      attr(x, "vertex_names")[x[["index"]][seq(n), , drop = FALSE]],
+      ncol = 2L
+    )
     pair_nam <- abbreviate(
       pair_nam, minlength = minlength,
       strict = TRUE, named = FALSE
@@ -312,7 +338,7 @@ format.reeb_graph_pairs <- function(x, ..., n = NULL, minlength = 12L) {
     # high type
     c(
       LEAF_MIN = "", UPFORK = "", LEAF_MAX = "-\u2022 ", DOWNFORK = ">- "
-    )[x[["type"]][seq(n), ]],
+    )[x[["type"]][seq(n), , drop = FALSE]],
     # node info
     pair_ind,
     if (vnames) paste0("[", pair_nam, "]"),
@@ -320,7 +346,7 @@ format.reeb_graph_pairs <- function(x, ..., n = NULL, minlength = 12L) {
     # low type
     c(
       LEAF_MIN = " \u2022-", UPFORK = " -<", LEAF_MAX = "", DOWNFORK = ""
-    )[x[["type"]][seq(n), ]]
+    )[x[["type"]][seq(n), , drop = FALSE]]
   ), ncol = 2L)
   pair_fmt <- apply(pair_fmt, 1L, paste, collapse = " ... ")
 

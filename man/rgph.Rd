@@ -13,6 +13,7 @@ Interface to the 'ReebGraphPairing' program to compute critical points of Reeb g
 
 Authors:
 \itemize{
+  \item Jason Cory Brunson \email{cornelioid@gmail.com} (\href{https://orcid.org/0000-0003-3126-9494}{ORCID})
   \item Satyajit Mohanty \email{mohantysatyajit57@gmail.com}
   \item Shubham Singh \email{shubhamus16091998@example.com}
 }

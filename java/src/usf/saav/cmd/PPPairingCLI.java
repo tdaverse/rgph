@@ -12,10 +12,10 @@ public class PPPairingCLI {
     static ArrayList<ReebGraph> rg = null;
     static List<String> pTypes = new ArrayList<>();
     static List<String> vTypes = new ArrayList<>();
-    static List<Float> pValues = new ArrayList<>();
-    static  List<Float> vValues = new ArrayList<>();
-    static  List<Float> pRealValues = new ArrayList<>();
-    static List<Float> vRealValues = new ArrayList<>();
+    static List<Double> pValues = new ArrayList<>();
+    static  List<Double> vValues = new ArrayList<>();
+    static  List<Double> pRealValues = new ArrayList<>();
+    static List<Double> vRealValues = new ArrayList<>();
     static List<Integer> pGlobalIDs = new ArrayList<>();
     static List<Integer> vGlobalIDs = new ArrayList<>();
     static String[] finalGraph = null;
@@ -54,37 +54,52 @@ public class PPPairingCLI {
 		}
 	}
 
+    // This method is called from R via rJava.  Its signature declares
+    // throws Exception so that any failure (bad input, algorithm error,
+    // etc.) propagates as an rJava / R error rather than being silently
+    // swallowed.  The R side does not need to check for stale results.
     public static void mainR(int[] vertexIds,
-                             float[] vertexWeights,
+                             double[] vertexWeights,
                              int[] edgeOriginIds,
-                             int[] edgeDestinationIds) {
-        try {
-            PairingResult result = TestResults.runAlgo(vertexIds,
-                    vertexWeights,
-                    edgeOriginIds,
-                    edgeDestinationIds,
-                    new PropagateAndPair(),
-                    new TimerNanosecond(),
-                    false);
-            rg = result.getReebGraphArrayList();
-            elapsedTime = result.getElapsedTime();
+                             int[] edgeDestinationIds) throws Exception {
+        // Clear static result fields before attempting computation.
+        // If an exception occurs below, stale data from a prior call
+        // must not leak into the results retrieved by the R side.
+        rg = null;
+        pTypes = new ArrayList<>();
+        vTypes = new ArrayList<>();
+        pValues = new ArrayList<>();
+        vValues = new ArrayList<>();
+        pRealValues = new ArrayList<>();
+        vRealValues = new ArrayList<>();
+        pGlobalIDs = new ArrayList<>();
+        vGlobalIDs = new ArrayList<>();
+        finalGraph = null;
+        elapsedTime = 0;
 
-            ResultList resultList = TestResults.getResultList(rg);
-            pTypes = resultList.pTypes;
-            vTypes = resultList.vTypes;
-            pValues = resultList.pValues;
-            vValues = resultList.vValues;
-            pRealValues = resultList.pRealValues;
-            vRealValues = resultList.vRealValues;
-            pGlobalIDs = resultList.pGlobalIDs;
-            vGlobalIDs = resultList.vGlobalIDs;
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        PairingResult result = TestResults.runAlgo(vertexIds,
+                vertexWeights,
+                edgeOriginIds,
+                edgeDestinationIds,
+                new PropagateAndPair(),
+                new TimerNanosecond(),
+                false);
+        rg = result.getReebGraphArrayList();
+        elapsedTime = result.getElapsedTime();
+
+        ResultList resultList = TestResults.getResultList(rg);
+        pTypes = resultList.pTypes;
+        vTypes = resultList.vTypes;
+        pValues = resultList.pValues;
+        vValues = resultList.vValues;
+        pRealValues = resultList.pRealValues;
+        vRealValues = resultList.vRealValues;
+        pGlobalIDs = resultList.pGlobalIDs;
+        vGlobalIDs = resultList.vGlobalIDs;
     }
 
-    private static float[] convertFloatListToArray(List<Float> list) {
-        float[] arr = new float[list.size()];
+    private static double[] convertDoubleListToArray(List<Double> list) {
+        double[] arr = new double[list.size()];
         for(int i = 0; i < list.size(); i++) {
             arr[i] = list.get(i);
         }
@@ -114,18 +129,18 @@ public class PPPairingCLI {
         return convertStringListToArray(vTypes);
     }
 
-    public static float[] getPRealValues() {
-        return convertFloatListToArray(pRealValues);
+    public static double[] getPRealValues() {
+        return convertDoubleListToArray(pRealValues);
     }
 
-    public static float[] getVRealValues() {
-        return convertFloatListToArray(vRealValues);
+    public static double[] getVRealValues() {
+        return convertDoubleListToArray(vRealValues);
     }
-    public static float[] getPValues() {
-        return convertFloatListToArray(pValues);
+    public static double[] getPValues() {
+        return convertDoubleListToArray(pValues);
     }
-    public static float[] getVValues() {
-        return convertFloatListToArray(vValues);
+    public static double[] getVValues() {
+        return convertDoubleListToArray(vValues);
     }
     public static int[] getPGlobalIDs() {return convertIntegerListToArray(pGlobalIDs);}
     public static int[] getVGlobalIDs() {return convertIntegerListToArray(vGlobalIDs);}
