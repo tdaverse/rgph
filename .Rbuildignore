@@ -18,3 +18,4 @@ java/.idea
 # custom
 sandbox
 ignore
+^\.github$
