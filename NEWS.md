@@ -1,18 +1,19 @@
 # rgph 0.2.0
 
-This upgrade was supported by OpenCode.
-
-## R
+## R interface
 
 ### bug fixes and refactors
 
-An unconditional nullification of `name` in `as_reeb_graph.igraph()` was removed, and an imprecise conditional for assigning `"name"` in `as_igraph.reeb_graph()` was fixed.
+An unconditional nullification of `name` in `as_reeb_graph.igraph()` was
+removed, and an imprecise conditional for assigning `"name"` in
+`as_igraph.reeb_graph()` was fixed.
 
 ### new features
 
-A `matrix` method for `reeb_graph_pairs()` takes the same input as `as_reeb_graph()`.
+A `matrix` method for `reeb_graph_pairs()` takes the same input as
+`as_reeb_graph()`.
 
-## R-Java interface
+## Java bindings
 
 ### bug fixes and refactors
 
@@ -24,23 +25,20 @@ A `matrix` method for `reeb_graph_pairs()` takes the same input as `as_reeb_grap
 * clear static result fields at the start of each call
 * throw exceptions to R as errors, rather than being silenced
 
-## Calculations
+## Java source
 
 ### precision
 
-All Java classes involved in Reeb graph construction, conditioning, pairing,
-and result serialization now use `double` instead of `float` for scalar values.
-The R-Java interface has been updated to pass `double[]` arrays instead of
-`float[]`. Integer-typed and class fields (vertex IDs, edge indices, global
-IDs, node types) are unchanged.
+All Java classes involved in Reeb graph construction, conditioning, pairing, and
+result serialization now encode scalar values as `double`s instead of `float`s,
+and the bindings have been updated to pass `double[]` arrays instead of
+`float[]`.
 
-This change ensures that scalar function values flow through the algorithm
-without degradation from double (R's native storage mode) to single precision.
-Applications requiring the full precision of IEEE 754 binary64 arithmetic will
-now be correctly supported.
+This change ensures that passes across bindings and Java computations preserve
+the double precision native to R.
 
-A test (`test-double-precision.R`) verifies that values near and above the
-float precision threshold (e.g., `2^24 + 1`) are faithfully round-tripped.
+New tests verify that values near and above the float precision threshold are
+preserved.
 
 # rgph 0.1.0
 
