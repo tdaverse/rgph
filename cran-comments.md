@@ -27,12 +27,14 @@ Additionally, the third check obtained the following NOTE:
   New submission
 ```
 
+No other NOTEs arose.
+
 ### WinBuilder
 
 There were no ERRORs or WARNINGs.
 
-All checks resulted in 1 NOTE, about several possibly misspelled words, though these are in fact spelled correctly:
-"Hajij", "Oudot", "Reeb", "ReebGraphPairing", "Rosen", and "rJava".
+All checks resulted in 1 NOTE, about several possibly misspelled words; all are correctly-spelled surnames:
+"Hajij", "Oudot", "Reeb", and "Rosen".
 
 ## Downstream dependencies
 

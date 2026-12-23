@@ -16,6 +16,8 @@ knitr::opts_chunk$set(
 # rgph
 
 <!-- badges: start -->
+[![R-CMD-check](https://github.com/tdaverse/rgph/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/tdaverse/rgph/actions/workflows/R-CMD-check.yaml)
+[![CRAN status](https://www.r-pkg.org/badges/version/rgph)](https://CRAN.R-project.org/package=rgph)
 [![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 <!-- badges: end -->
 
@@ -26,14 +28,18 @@ The Reeb graph's topological structure is informative of that of the original sp
 
 ## Installation
 
-You can install the development version of **rgph** from [GitHub](https://github.com/) with:
+**rgph** is now on [CRAN](https://cran.r-project.org/package=rgph)! You can install the latest release with:
+
+```r
+install.packages("rgph")
+```
+
+You can also install the development version from [GitHub](https://github.com/) with:
 
 ``` r
 # install.packages("pak")
 pak::pak("tdaverse/rgph")
 ```
-
-We expect to submit to CRAN soon!
 
 ## Example
 
@@ -84,7 +90,7 @@ The pairing output can be converted to extended persistence diagrams using the `
 TDA::plot.diagram(as.data.frame(ex_ph), asp = 1)
 ```
 
-The plot overlays 4 sub-diagrams, two of which lie below the diagonal because they encode features in extended persistence whose births occur at larger function values than their deaths (explained in detail by [Carrière & Oudot (2018)](https://doi.org/10.1007/s10208-017-9370-z)):
+The plot overlays 4 sub-diagrams, two of which lie below the diagonal because they encode features in extended persistence whose births occur at larger function values than their deaths (explained in detail by [Carrière & Oudot (2018)](https://doi.org/10.1007/s10208-017-9370-z); compare to Fig. 1 of Tu, Hajij, and Rosen):
 
 * min--max pairs that encode connected components, constitutive of degree-$0$ positive extended persistence; the pair $(1,16)$
 * min--down pairs that encode merges, in degree-$0$ ordinary persistence; e.g. the pair $(5,7)$
