@@ -10,12 +10,14 @@ case "$(uname -s)" in
 esac
 
 # Address issue with using plain `R` below
+# https://cran.r-project.org/doc/manuals/r-release/R-exts.html
+# #Writing-portable-packages-1
 # https://stackoverflow.com/a/75543023
-R_BIN="$R_HOME/bin/R"
+R_BIN="${R_HOME}/bin/R"
 
 # Prefer R-configured tools; fall back to PATH
-JAVAC="$(R_BIN CMD config JAVAC || true)"; [ -z "$JAVAC" ] && JAVAC="$(command -v javac || echo javac)"
-JAR="$(R_BIN CMD config JAR || true)";     [ -z "$JAR" ]   && JAR="$(command -v jar   || echo jar)"
+JAVAC="$("${R_BIN}" CMD config JAVAC || true)"; [ -z "$JAVAC" ] && JAVAC="$(command -v javac || echo javac)"
+JAR="$("${R_BIN}" CMD config JAR || true)";     [ -z "$JAR" ]   && JAR="$(command -v jar   || echo jar)"
 
 SRC_DIR="java/src"
 CLS_DIR="inst/java/classes"
