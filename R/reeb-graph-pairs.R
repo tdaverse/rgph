@@ -29,11 +29,11 @@
 #' @param x A [`reeb_graph`][reeb_graph] object, or for the `matrix` method,
 #'   a 2-column integer matrix of linked vertex pairs (the edgelist).
 #' @inheritParams as_reeb_graph
-#' @param sublevel Logical; whether to use the sublevel set filtration (`TRUE`,
-#'   the default) or else the superlevel set filtration (via reversing
-#'   `x[["values"]]` before pairing critical points).
+#' @param level_set Character; the level set filtration to use. Matched to
+#'   `"sublevel"` (the default) or `"superlevel"`.
 #' @param method Character; the pairing method to use. Matched to
 #'   `"single_pass"` (the default) or `"multi_pass"`.
+#' @param sublevel Deprecated; use `level_set` instead.
 #' @param values Numeric vector of function values at vertices, required for
 #'   the `matrix` method.
 #' @param n Integer number of critical pairs to print.
@@ -60,8 +60,10 @@
 #'       so will not be duplicated.
 #'     }
 #'   }
-#'   The data frame also has attributes `"names"` for the node names, `"method"`
-#'   for the method used, and `"elapsed_time"` for the elapsed time.
+#'   The list also has attributes `"vertex_names"` for the node names,
+#'   `"level_set"` (character) and `"sublevel"` (logical) for the filtration
+#'   used, `"method"` for the method used, and `"elapsed_time"` for the elapsed
+#'   time.
 #' @seealso [reeb_graph_persistence()]
 #' @examples
 #' ex_sf <- system.file("extdata", "running_example.txt", package = "rgph")
@@ -70,7 +72,7 @@
 #' attr(ex_cp, "method")
 #' attr(ex_cp, "elapsed_time")
 #'
-#' reeb_graph_pairs(ex_rg, sublevel = FALSE)
+#' reeb_graph_pairs(ex_rg, level_set = "superlevel")
 #'
 #' x <- reeb_graph(
 #'   values = c(0, .4, .6, 1),
@@ -98,7 +100,7 @@
 #'   values = "Command.Rank.Score",
 #'   names = "vertex.names"
 #' )
-#' mtsi_cp <- reeb_graph_pairs(mtsi_reeb, sublevel = FALSE)
+#' mtsi_cp <- reeb_graph_pairs(mtsi_reeb, level_set = "superlevel")
 #' print(mtsi_cp, minlength = 20)
 #' @template ref-reebgraphpairing
 #' @template ref-tu2019
@@ -106,8 +108,9 @@
 #' @export
 reeb_graph_pairs <- function(
     x,
-    sublevel = TRUE,
+    level_set = c("sublevel", "superlevel"),
     method = c("single_pass", "multi_pass"),
+    sublevel = NULL,
     ...
 ) UseMethod("reeb_graph_pairs")
 
@@ -115,8 +118,9 @@ reeb_graph_pairs <- function(
 #' @export
 reeb_graph_pairs.default <- function(
     x,
-    sublevel = TRUE,
+    level_set = c("sublevel", "superlevel"),
     method = c("single_pass", "multi_pass"),
+    sublevel = NULL,
     ...
 ) {
   stop(paste0(
@@ -128,8 +132,9 @@ reeb_graph_pairs.default <- function(
 
 reeb_graph_pairs_graph <- function(
     x,
-    sublevel = TRUE,
+    level_set = c("sublevel", "superlevel"),
     method = c("single_pass", "multi_pass"),
+    sublevel = NULL,
     values = NULL,
     ...
 ) {
@@ -137,7 +142,7 @@ reeb_graph_pairs_graph <- function(
 
   reeb_graph_pairs.reeb_graph(
     x,
-    sublevel = sublevel, method = method
+    level_set = level_set, method = method, sublevel = sublevel
   )
 }
 
@@ -153,8 +158,9 @@ reeb_graph_pairs.network <- reeb_graph_pairs_graph
 #' @export
 reeb_graph_pairs.matrix <- function(
     x,
-    sublevel = TRUE,
+    level_set = c("sublevel", "superlevel"),
     method = c("single_pass", "multi_pass"),
+    sublevel = NULL,
     values = NULL,
     ...
 ) {
@@ -162,7 +168,7 @@ reeb_graph_pairs.matrix <- function(
     stop("`values` is required when `x` is a matrix (edgelist).")
   reeb_graph_pairs.reeb_graph(
     reeb_graph(values = values, edgelist = x),
-    sublevel = sublevel, method = method
+    level_set = level_set, method = method, sublevel = sublevel
   )
 }
 
@@ -170,14 +176,15 @@ reeb_graph_pairs.matrix <- function(
 #' @export
 reeb_graph_pairs.reeb_graph <- function(
     x,
-    sublevel = TRUE,
+    level_set = c("sublevel", "superlevel"),
     method = c("single_pass", "multi_pass"),
+    sublevel = NULL,
     ...
 ) {
   # reverse value function for superlevel set persistence
-  if (! is.logical(sublevel) || is.na(sublevel))
-    stop("`sublevel` must be `TRUE` or `FALSE`.")
-  if (! sublevel) x[["values"]] <- -x[["values"]]
+  level_set <- resolve_level_set(level_set, sublevel)
+  sublevel <- identical(level_set, "sublevel")
+  if (level_set == "superlevel") x[["values"]] <- -x[["values"]]
 
   # dynamically decide which pairing method to use based on the method
   method <- match.arg(tolower(method), c("single_pass", "multi_pass"))
@@ -241,8 +248,9 @@ reeb_graph_pairs.reeb_graph <- function(
     order = cbind(lo = vValues    , hi = pValues    )
   )
   attr(res, "vertex_names") <- names(x[["values"]])
-  attr(res, "sublevel") <- sublevel
+  attr(res, "level_set") <- level_set
   attr(res, "method") <- method
+  attr(res, "sublevel") <- sublevel
   attr(res, "elapsed_time") <- elapsedTime
 
   class(res) <- c("reeb_graph_pairs", class(res))
@@ -295,6 +303,45 @@ check_reeb_graph_pairs <- function(x) {
     all(x[["type"]][, 1L] == "LEAF_MIN" | x[["type"]][, 1L] == "UPFORK"),
     all(x[["type"]][, 2L] == "LEAF_MAX" | x[["type"]][, 2L] == "DOWNFORK")
   )
+}
+
+resolve_level_set <- function(
+    level_set = c("sublevel", "superlevel"),
+    sublevel = NULL
+) {
+  level_set_values <- c("sublevel", "superlevel")
+  if (is.logical(level_set)) {
+    if (length(level_set) != 1L || is.na(level_set))
+      stop("`sublevel` must be `TRUE` or `FALSE`.")
+    level_set <- if (level_set) "sublevel" else "superlevel"
+    warning(
+      "`sublevel` is deprecated",
+      if (is.null(sublevel)) "" else " and will be ignored",
+      "; use `level_set` instead.",
+      call. = FALSE
+    )
+    return(level_set)
+  }
+  explicit <- ! identical(level_set, level_set_values)
+  level_set <- match.arg(level_set, level_set_values)
+  if (! is.null(sublevel)) {
+    if (explicit) {
+      warning(
+        "`sublevel` is deprecated and will be ignored; ",
+        "use `level_set` instead.",
+        call. = FALSE
+      )
+      return(level_set)
+    }
+    if (! is.logical(sublevel) || length(sublevel) != 1L || is.na(sublevel))
+      stop("`sublevel` must be `TRUE` or `FALSE`.")
+    level_set <- if (sublevel) "sublevel" else "superlevel"
+    warning(
+      "`sublevel` is deprecated; use `level_set` instead.",
+      call. = FALSE
+    )
+  }
+  level_set
 }
 
 #' @rdname reeb_graph_pairs
