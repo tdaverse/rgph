@@ -41,6 +41,11 @@ This change ensures that passes across bindings and Java computations preserve
 the double precision native to R. New tests verify that values degraded at float
 precision are preserved at double precision.
 
+### configuration
+
+The `R_BIN` path variable in the configuration files is properly substituted
+into the `JAVAC` and `JAR` paths.
+
 # rgph 0.1.0
 
 * Initial CRAN submission.
