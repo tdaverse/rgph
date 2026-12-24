@@ -16,8 +16,9 @@ reeb_graph_persistence(x, scale = c("value", "index", "order"), ...)
 \method{reeb_graph_persistence}{igraph}(
   x,
   scale = c("value", "index", "order"),
-  sublevel = TRUE,
+  level_set = c("sublevel", "superlevel"),
   method = c("single_pass", "multi_pass"),
+  sublevel = NULL,
   values = NULL,
   ...
 )
@@ -25,8 +26,9 @@ reeb_graph_persistence(x, scale = c("value", "index", "order"), ...)
 \method{reeb_graph_persistence}{network}(
   x,
   scale = c("value", "index", "order"),
-  sublevel = TRUE,
+  level_set = c("sublevel", "superlevel"),
   method = c("single_pass", "multi_pass"),
+  sublevel = NULL,
   values = NULL,
   ...
 )
@@ -34,8 +36,9 @@ reeb_graph_persistence(x, scale = c("value", "index", "order"), ...)
 \method{reeb_graph_persistence}{reeb_graph}(
   x,
   scale = c("value", "index", "order"),
-  sublevel = TRUE,
+  level_set = c("sublevel", "superlevel"),
   method = c("single_pass", "multi_pass"),
+  sublevel = NULL,
   ...
 )
 
@@ -51,12 +54,13 @@ Matched to \code{"value"} (the default), \code{"index"}, or \code{"order"}.}
 
 \item{...}{Additional arguments passed to methods.}
 
-\item{sublevel}{Logical; whether to use the sublevel set filtration (\code{TRUE},
-the default) or else the superlevel set filtration (via reversing
-\code{x[["values"]]} before pairing critical points).}
+\item{level_set}{Character; the level set filtration to use. Matched to
+\code{"sublevel"} (the default) or \code{"superlevel"}.}
 
 \item{method}{Character; the pairing method to use. Matched to
 \code{"single_pass"} (the default) or \code{"multi_pass"}.}
+
+\item{sublevel}{Deprecated; use \code{level_set} instead.}
 
 \item{values}{For coercion \emph{to} class \code{reeb_graph}, a character value; the
 node attribute to use as the Reeb graph value function. If \code{NULL} (the

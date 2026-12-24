@@ -14,46 +14,52 @@
 \usage{
 reeb_graph_pairs(
   x,
-  sublevel = TRUE,
+  level_set = c("sublevel", "superlevel"),
   method = c("single_pass", "multi_pass"),
+  sublevel = NULL,
   ...
 )
 
 \method{reeb_graph_pairs}{default}(
   x,
-  sublevel = TRUE,
+  level_set = c("sublevel", "superlevel"),
   method = c("single_pass", "multi_pass"),
+  sublevel = NULL,
   ...
 )
 
 \method{reeb_graph_pairs}{igraph}(
   x,
-  sublevel = TRUE,
+  level_set = c("sublevel", "superlevel"),
   method = c("single_pass", "multi_pass"),
+  sublevel = NULL,
   values = NULL,
   ...
 )
 
 \method{reeb_graph_pairs}{network}(
   x,
-  sublevel = TRUE,
+  level_set = c("sublevel", "superlevel"),
   method = c("single_pass", "multi_pass"),
+  sublevel = NULL,
   values = NULL,
   ...
 )
 
 \method{reeb_graph_pairs}{matrix}(
   x,
-  sublevel = TRUE,
+  level_set = c("sublevel", "superlevel"),
   method = c("single_pass", "multi_pass"),
+  sublevel = NULL,
   values = NULL,
   ...
 )
 
 \method{reeb_graph_pairs}{reeb_graph}(
   x,
-  sublevel = TRUE,
+  level_set = c("sublevel", "superlevel"),
   method = c("single_pass", "multi_pass"),
+  sublevel = NULL,
   ...
 )
 
@@ -67,12 +73,13 @@ reeb_graph_pairs(
 \item{x}{A \code{\link{reeb_graph}} object, or for the \code{matrix} method,
 a 2-column integer matrix of linked vertex pairs (the edgelist).}
 
-\item{sublevel}{Logical; whether to use the sublevel set filtration (\code{TRUE},
-the default) or else the superlevel set filtration (via reversing
-\code{x[["values"]]} before pairing critical points).}
+\item{level_set}{Character; the level set filtration to use. Matched to
+\code{"sublevel"} (the default) or \code{"superlevel"}.}
 
 \item{method}{Character; the pairing method to use. Matched to
 \code{"single_pass"} (the default) or \code{"multi_pass"}.}
+
+\item{sublevel}{Deprecated; use \code{level_set} instead.}
 
 \item{...}{Additional arguments passed to methods.}
 
@@ -106,8 +113,10 @@ This is based on the conditioned Reeb graph constructed internally
 so will not be duplicated.
 }
 }
-The data frame also has attributes \code{"names"} for the node names, \code{"method"}
-for the method used, and \code{"elapsed_time"} for the elapsed time.
+The list also has attributes \code{"vertex_names"} for the node names,
+\code{"level_set"} (character) and \code{"sublevel"} (logical) for the filtration
+used, \code{"method"} for the method used, and \code{"elapsed_time"} for the elapsed
+time.
 }
 \description{
 This function calls one of two methods, merge-pair and
@@ -143,7 +152,7 @@ ex_sf <- system.file("extdata", "running_example.txt", package = "rgph")
 attr(ex_cp, "method")
 attr(ex_cp, "elapsed_time")
 
-reeb_graph_pairs(ex_rg, sublevel = FALSE)
+reeb_graph_pairs(ex_rg, level_set = "superlevel")
 
 x <- reeb_graph(
   values = c(0, .4, .6, 1),
@@ -171,7 +180,7 @@ mtsi_reeb <- as_reeb_graph(
   values = "Command.Rank.Score",
   names = "vertex.names"
 )
-mtsi_cp <- reeb_graph_pairs(mtsi_reeb, sublevel = FALSE)
+mtsi_cp <- reeb_graph_pairs(mtsi_reeb, level_set = "superlevel")
 print(mtsi_cp, minlength = 20)
 \dontshow{\}) # examplesIf}
 }

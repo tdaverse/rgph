@@ -13,6 +13,9 @@ removed, and an imprecise conditional for assigning `"name"` in
 A `matrix` method for `reeb_graph_pairs()` takes the same input as
 `as_reeb_graph()`.
 
+The logical-valued `sublevel` argument and attribute have been deprecated in
+favor of the character-valued `level_set`.
+
 ## Java bindings
 
 ### bug fixes and refactors

@@ -61,8 +61,9 @@ reeb_graph_persistence.default <- function(
 reeb_graph_persistence_graph <- function(
     x,
     scale = c("value", "index", "order"),
-    sublevel = TRUE,
+    level_set = c("sublevel", "superlevel"),
     method = c("single_pass", "multi_pass"),
+    sublevel = NULL,
     values = NULL,
     ...
 ) {
@@ -70,7 +71,7 @@ reeb_graph_persistence_graph <- function(
 
   reeb_graph_persistence.reeb_graph(
     x,
-    scale = scale, sublevel = sublevel, method = method
+    scale = scale, level_set = level_set, method = method, sublevel = sublevel
   )
 }
 
@@ -87,12 +88,15 @@ reeb_graph_persistence.network <- reeb_graph_persistence_graph
 reeb_graph_persistence.reeb_graph <- function(
     x,
     scale = c("value", "index", "order"),
-    sublevel = TRUE,
+    level_set = c("sublevel", "superlevel"),
     method = c("single_pass", "multi_pass"),
+    sublevel = NULL,
     ...
 ) {
   # pair critical points
-  cp <- reeb_graph_pairs(x, sublevel = sublevel, method = method)
+  cp <- reeb_graph_pairs(
+    x, level_set = level_set, method = method, sublevel = sublevel
+  )
 
   # convert critical pairs to persistent homology
   reeb_graph_persistence.reeb_graph_pairs(cp, scale = scale)
@@ -134,12 +138,12 @@ reeb_graph_persistence.reeb_graph_pairs <- function(
     ),
     warn = FALSE
   )
+  level_set <- attr(x, "level_set")
+  if (is.null(level_set)) {
+    level_set <- if (isTRUE(attr(x, "sublevel"))) "sublevel" else "superlevel"
+  }
   ph$metadata$engine <- "rgph::reeb_graph_persistence"
-  ph$metadata$filtration <- paste0(
-    "extended Reeb (",
-    if (attr(x, "sublevel")) "sublevel" else "superlevel",
-    ")"
-  )
+  ph$metadata$filtration <- paste0("extended lower-star ", level_set)
   ph$metadata$parameters <- list(
     method = paste0("'", attr(x, "method"), "'"),
     scale = paste0("'", scale, "'")
